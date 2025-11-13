@@ -1,0 +1,145 @@
+\documentclass{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{array}
+
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{arrows.meta}
+\pagestyle{fancy}
+
+\fancyhead[L]{ME 3322 Final Exam Review}
+
+\begin{document}
+
+\begin{center}
+\Large{\color{Mulberry} ME 3322 Final Exam Review} \\
+\end{center}
+
+\section{Concepts and Definitions}
+Every problem in the study of thermodynamics begins with something called the \textbf{system}. The system is whatever one chooses to study. For example, suppose you want to study the air contained within a variable-volume piston container. Then the air would be classified as your system, because that is what you are interested in knowing more about. The other parts of the scenario, outside of the system, are denoted the \textbf{surroundings}. One may distinguish between these two with a \textbf{boundary} that is shown with a dotted line on the diagram. This boundary may be either at rest or in motion, and should be carefully selected according to both
+
+\begin{enumerate}
+	\item what is known about the system, particularly at its boundaries, and
+	\item the objective of the analysis.
+\end{enumerate}
+
+\noindent One may distinguish between types of systems by naming them according to how mass and energy is allowed to flow. These types are denoted \textbf{closed systems} and \textbf{open systems}. 
+
+\subsection{Closed Systems}
+A \textbf{closed system} is defined when a particular quantity of matter is under study. The matter in a closed system is not permitted to change. In other words, there is \textit{no mass flow over the boundary} of the system. If that system does not interact with its surroundings at all (i.e., no energy flow over the boundary), it is an \textbf{isolated system}. Notably for closed systems, as mass is not allowed to flow, the system always contains the \textit{same} matter.
+
+\begin{tcolorbox}[colback=gray!5!white,colframe=gray!75!black, title=Closed System Example]
+
+\begin{minipage}{.2\textwidth}
+\begin{tikzpicture}
+	\draw[fill=Mulberry, fill opacity=0.25, thick] (0,0) -- (0,-3) -- (2,-3) -- (2, 0) -- (0,0);
+	\draw[fill=Mulberry, fill opacity=0.5, thick] (0,-0.5) -- (0,-1) -- (2,-1) -- (2,-0.5) -- (0,-0.5);
+	\draw[dotted,thick] (0.05,-1.05) -- (0.05,-2.95) -- (1.95,-2.95) -- (1.95,-1.05) -- (0,-1.05);
+	\node at (1,-2) {\textbf{air}};
+	\node at (1,-0.75) {\textbf{piston}};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.8\textwidth}
+In the system to the right, there is a box with a piston.
+Inside this box, air is contained. The piston is allowed to freely move. 
+Suppose we wish to study the behavior of the air in the box under different conditions. 
+Identify the system, the surroundings, and the system boundary. \\
+\hrule
+\vspace{1em}
+\textbf{Solution:} The system is the air in the box. The surroundings are the piston, and atmospheric air. The boundary is the dotted line seen around the air.
+\end{minipage}
+\end{tcolorbox}
+
+\subsection{Open Systems}
+It is, most often, simpler to think of a region of space through which mass flows rather than to constrain that mass to a specific area. The region is called a \textit{control volume}, which we may also refer to as an \textbf{open system}. Unlike the closed system, mass is allowed to cross the boundary of the system in a control volume. The following diagram provides an example open system (an engine) to consider.
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+	\draw[fill=Mulberry, fill opacity=0.25, thick] (0,0) -- (2,0) -- (2,1) -- (0,1) -- (0,0);
+	\draw[fill=Mulberry, fill opacity=0.25, thick] (0,0.75) -- (-0.25,0.75) -- (-0.25,0.25) -- (0,0.25) -- (0,0.75);
+	\draw[fill=Mulberry, fill opacity=0.25, thick] (2,1) -- (2.125,1) -- (2.125,0.75) -- (2,0.75);
+	\draw[fill=Mulberry, fill opacity=0.25, thick] (2,0) -- (2.125,0) -- (2.125,0.25) -- (2,0.25);
+	\draw[thick, -Stealth] (-0.85,0.5) -- (-0.35,0.5);
+	\draw[thick, Stealth-] (2.25,0.875) -- (2.75,0.875);
+	\draw[thick, -Stealth] (2.25,0.125) -- (2.75,0.125);
+	\node at (-1.15,0.5) {\textbf{air}};
+	\node at (3,0.875) {\textbf{fuel}};
+	\node at (3.175,0.125) {\textbf{exhaust}};
+	\draw[dotted, thick] (-0.5,1.125) -- (2.5,1.125) -- (2.5,-0.125) -- (-0.5,-0.125) -- (-0.5,1.125);
+\end{tikzpicture}
+\end{center}
+
+\noindent In the above diagram, air, fuel, and exhaust all cross the region boundary. Energy may or may not also cross this boundary. Additionally, while this diagram is far from accurate to the appearance of an engine, it shows this mass transfer well enough, and supposing any moving parts that may affect the system are added to the diagram, serves as a decent model.
+
+\subsection{Properties, States, and Processes}
+Describing a system's behavior requires some knowledge of its properties and their relations. A \textbf{property} is defined to be a macroscopic characteristic of a system such as \textit{mass}, \textit{volume}, \textit{energy}
+, \textit{pressure}, and \textit{temperature} to which a numerical value can be assigned at a given time without knowledge of the system's history. A \textbf{state} is the condition of a system as described by its properties. When the properties of the system change, the state changes, and the system has undergone a \textbf{process} --- a transition from one state to another. States are unique, and thus if the properties at two different times have the same values, then they are the same state. A system is at \textbf{steady state} if none of its properties change with time.
+
+\begin{tcolorbox}[colback=gray!5!white,colframe=gray!75!black, title=Distinguishing properties from nonproperties]
+Noting that a property may be given a definite value without knowledge of the system's past behavior, it can be seen that the change between two states is independent of the particular details of the process. Reversing this, a quantity with a value independent of process between two states must be a change in a property. Therefore, \textit{a quantity is a property if, and only if, its change in value between two states is independent of the process}.
+\end{tcolorbox}
+
+\subsubsection{Extensive and Intensive Properties}
+A property is \textbf{extensive} if its value for an overall system is the sum of its values for the parts into which the system is divided. Mass, volume, energy, and several others are extensive. These properties rely on the size, or \textit{extent}, of a system. As such, they can change with time.
+
+\noindent \textbf{Intensive} properties, on the other hand, are independent of the size or extent of a system and may vary from place to place within the system at any moment. They may be functions of both position and time. Specific volume, pressure, and temperature are important intensive properties.
+
+\subsection{Other Terms}
+There are numerous other terms that describe a systems behavior in a process. Some of those are listed in the table below.
+\begin{table}[H]
+\begin{center}
+\begin{tabular}{r|p{0.5\textwidth}}
+	\textbf{Quasistatic} & a slow process in which all intensive properties are uniform within the system and in equilibrium with their surroundings (if allowed to interact) \\
+	\\
+	\textbf{Reversible} & any process for which an inverse process would bring the system \textit{and} the surroundings back to the initial state. \\
+	\\
+	\textbf{Adiabatic} & a process in which no heat transfer occurs. \\
+	\\
+	\textbf{Isothermal} & a process that occurs at a constant temperature. \\
+	\\
+	\textbf{Isentropic} & a process in which entropy does not change. \\
+	\\
+	\textbf{Isochoric} & a process that occurs at constant volume. \\
+	\\
+	\textbf{Isobaric} & a process that occurs at constant pressure.\\
+	\\
+	\textbf{Cyclic} & a process that returns to its initial state. \\
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsubsection{Equation-Appearing Terms}
+It is useful to define several terms that will appear in many of the formulas used to analyze thermodynamic processes. Firstly, note that \textbf{energy} is the capacity to do \textbf{work} or transfer \textbf{heat}. Also relevant is \textbf{entropy}, a measure of a system's disorder, \textbf{enthalpy}, a term used to encompass several others (basically, just more energy), and \textbf{internal energy}, the energy that a system has within itself (usually where energy goes if it seems to disapear).
+\newpage
+\section{The First Law of Thermodynamics}
+
+
+\newpage
+\vspace{2em}
+
+\begin{center}
+\begin{tikzpicture}
+    \tikzset{
+        mid arrow/.style={
+            postaction={decorate,
+                decoration={
+                    markings,
+                    mark=at position 0.5 with {\arrow{Latex}}
+                }
+            }
+        }
+    }
+	\draw[mid arrow, thick] (0,0) -- (1,0);
+	\draw[fill=Mulberry, fill opacity=0.25, thick] (1,0) -- (1, -2) -- (3,-1.5) -- (3,-0.5) -- (1,0);
+	\draw[mid arrow, thick] (3,-1.5) -- (4,-1.5);
+	\node[anchor=center] at (2,1) {Nozzle};
+\end{tikzpicture}
+\end{center}
+
+\end{document}
